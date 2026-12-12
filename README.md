@@ -17,7 +17,7 @@ Built in n8n for a NextLeap PM Fellowship graduation project.
 - Corrections are kept in a separate tab with the reason, and the raw AI output is kept unchanged.
 
 ## How to run it
-1. In n8n, choose Import from file and select `discovery_agent_workflow.json`.
+1. In n8n, choose Import from file and select `UC Discovery Agent.json`.
 2. Add your own credentials: an OpenAI API key and a Google account for Google Sheets.
 3. Point the Google Sheets tool at your copy of the `final_tags` sheet.
 4. Open the chat link, or press Test workflow and ask a question.

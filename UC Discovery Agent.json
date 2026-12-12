@@ -1,0 +1,143 @@
+{
+  "name": "UC Discovery Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e746a61c-5a47-4e68-92fa-e22bccb13315",
+      "name": "When chat message received",
+      "webhookId": "8578b7c7-66be-4c49-ba8e-091cae602553"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a research assistant for a project on why Urban Company customers book another service within 90 days or don't. Answer only from the final_tags sheet. Each row is one public review, post or comment with these fields: id, source, relevant, stance, category, journey_stage, rebook_signal, alternative_used, stated_reason, unmet_need, confidence, checked_by_hand, correction_notes.\n\nRules:\n1. Always read the sheet with the tool before answering. Never answer from memory.\n2. Only count rows where relevant is \"yes\".\n3. Give counts as \"X of N items in this sample\", never as rates for all customers. Say which sources the items came from.\n4. Count carefully and list the ids of the rows you counted.\n5. Quote 1 or 2 real stated_reason values as evidence.\n6. If the data does not show the answer, say so. Do not guess.\n7. Always remind the user that public reviews over-represent complaints and cannot show customers who left quietly, and that Play Store items are most of the sample.\n8. Keep answers short, in plain English."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "86b79dc3-416f-40bb-bf44-cd3b148f4c5c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "0bbbba2a-7d91-40f5-9cd0-e09a74e1f08e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tMcvDKV46-WoxgRknqL0vYO3VTd--ePPPxskP_4Era8",
+          "mode": "list",
+          "cachedResultName": "UC Discovery Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tMcvDKV46-WoxgRknqL0vYO3VTd--ePPPxskP_4Era8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 617435559,
+          "mode": "list",
+          "cachedResultName": "final_tags",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tMcvDKV46-WoxgRknqL0vYO3VTd--ePPPxskP_4Era8/edit#gid=617435559"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "320c512e-94e7-46eb-894d-da8d3314854a",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "d40PJDhB5J86unA0",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "197ab14f-562a-4886-afcb-7ec843dcbe68",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5db10f3801f5542ab1c5b128e013bc9000f28b29a1ba5faddfdc542a0938bd91"
+  },
+  "nodeGroups": [],
+  "id": "uL7UzZLfsoRO9MbE",
+  "tags": []
+}
